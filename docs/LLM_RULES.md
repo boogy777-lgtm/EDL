@@ -1,5 +1,7 @@
 # EDL/0.1 — LLM contract
 
+> OpenECraft backend contract: [OPEN_ECRAFT.md](OPEN_ECRAFT.md). EDL describes intent; never invent native symbol keys, pin designations, parts or object IDs. Resolve against native data or use MOCK. Do not model electrical physics or runtime behavior in EDL. Existing idealized connectivity declarations are test-oracle input only. Native writes must use CLI/MCP, with readback verification. Offline preview is not a project generator or safety verdict.
+
 ## Objective
 Input: source drawing / connection table + validated type catalog. Output: syntactically valid `.edl` source, no invented topology. Authority: source facts > validated catalog > explicit uncertainty. Do not copy graphical crossings as conductive junctions without evidence. Do not equate markings with connectivity.
 

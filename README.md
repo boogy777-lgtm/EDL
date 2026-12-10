@@ -1,6 +1,6 @@
 # EDL for LLM — 0.1.0
 
-Референсная реализация декларативного языка физической связности промышленных электрических схем. Целевая интеграция — ECAD (в частности OpenECraft), но адаптер к нему не реализован. EDL не является стандартом IEC и не заменяет проверку схемы инженером.
+**EDL — декларативный frontend для OpenECraft, ориентированный на LLM.** Нативный ECAD владеет каталогом, проектом, геометрией, ERC и симуляцией; EDL отвечает за ввод инженерного замысла, MOCK, типизацию, компиляцию в нативные команды и проверку результата. Собственный Boolean-анализатор остаётся ограниченным тестовым oracle, а не физическим симулятором. Решение и новый roadmap: [docs/OPEN_ECRAFT.md](docs/OPEN_ECRAFT.md). Первый адаптер реализует offline preview и проверку снимков native list_connections/list_nets. Интеграционный тест с бинарником ещё не выполнен.
 
 ## Быстрый старт
 
@@ -38,7 +38,7 @@ flowchart TD
   IR --> E[Boolean state enumeration]
   E --> G[NetworkX MultiGraph]
   G --> R[Connectivity / conflicts / witnesses]
-  J -. future .-> ECAD[OpenECraft adapter]
+  J --> ECAD[OpenECraft adapter: offline preview / readback]
 ```
 
 `edl/grammar.lark` — единственная грамматика; `parser.py` — AST с координатами; `model.py` — типы IR; `compiler.py` — разрешение ссылок и разворачивание модели; `analyzer.py` — анализ связности и таблицы состояний; `cli.py` — интерфейс.
