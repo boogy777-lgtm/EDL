@@ -1,0 +1,11 @@
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+edl/__init__.py       1      0      0      0   100%
+edl/__main__.py       2      0      0      0   100%
+edl/analyzer.py      93      0     50      0   100%
+edl/cli.py           30      0      6      0   100%
+edl/compiler.py     173      0     94      0   100%
+edl/model.py         86      0      0      0   100%
+edl/parser.py        58      0     30      0   100%
+-------------------------------------------------------------
+TOTAL               443      0    180      0   100%

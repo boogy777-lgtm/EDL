@@ -1,0 +1,36 @@
+edl "0.1";
+// Abstract teaching catalog. Pin mappings require manufacturer verification.
+type InputAC {
+    pin L : L;
+    pin N : N;
+    pin PE : PE;
+}
+type Switch1P {
+    pin 1,2 : L;
+    state closed;
+    link 1 -- 2 when closed;
+}
+type Terminal3N {
+    pin 1a,1b,2a,2b,3a,3b : N bridgeable;
+    link 1a -- 1b;
+    link 2a -- 2b;
+    link 3a -- 3b;
+}
+type Contactor1P {
+    pin 1L1,2T1 : L;
+    pin A1,A2,21,22 : ANY;
+    state closed;
+    link 1L1 -- 2T1 when closed;
+    link 21 -- 22 when !closed;
+}
+type SPDT {
+    pin 11,12,14 : ANY;
+    state active;
+    link 11 -- 12 when !active;
+    link 11 -- 14 when active;
+}
+type LoadAC {
+    pin L : L;
+    pin N : N;
+    pin PE : PE;
+}

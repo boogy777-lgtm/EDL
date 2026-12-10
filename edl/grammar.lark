@@ -1,0 +1,49 @@
+start: "edl" ESCAPED_STRING ";" statement*
+?statement: type_def | device_def | junction_def | port_def | wire_def | bridge_def | bond_def | source_def | unused_def | mock_def | mock_pin | mock_link | cable_def | case_def
+
+type_def: "type" ID "{" type_item* "}"
+?type_item: pin_def | state_def | link_def
+pin_def: "pin" names ":" ID bridgeable? ";"
+bridgeable: "bridgeable"
+state_def: "state" ID ";"
+link_def: "link" ID "--" ID guard? ";"
+?guard: "when" ID -> positive_guard
+      | "when" "!" ID -> negative_guard
+
+device_def: "device" names ":" ID (";" | attrs ";"?)
+junction_def: "junction" ID ":" ID ";"
+port_def: "port" ID ":" ID (";" | attrs ";"?)
+wire_def: "wire" ID ":" path (";" | attrs ";"?)
+bridge_def: "bridge" ID ":" path (";" | attrs ";"?)
+bond_def: "bond" ID ":" endpoint "--" endpoint (";" | attrs ";"?)
+source_def: "source" endpoint "as" ID ";"
+unused_def: "unused" endpoint ("," endpoint)* ";"
+mock_def: "mock" ID ":" ESCAPED_STRING ";"
+mock_pin: "mock" ID ":" endpoint ESCAPED_STRING ";"
+mock_link: "mock" ID ":" endpoint "--" endpoint ESCAPED_STRING ";"
+cable_def: "cable" ID "{" core_def+ "}"
+core_def: "core" ID ":" ID ";"
+case_def: "case" ID "{" case_item* "}"
+?case_item: set_state | expect
+set_state: "set" endpoint "=" bit ";"
+expect: "expect" predicate endpoint "--" endpoint ";"
+?predicate: "connected" -> connected
+          | "disconnected" -> disconnected
+?bit: "0" -> zero
+    | "1" -> one
+    | "?" -> unknown
+
+names: ID ("," ID)*
+endpoint: ID ("." ID)?
+path: endpoint ("--" endpoint)+
+attrs: "{" attr* "}"
+attr: ID "=" value ";"
+?value: ESCAPED_STRING -> string
+      | "?" -> unknown
+// Leading digits and + are legal; consecutive hyphens are not part of an ID.
+ID: /[A-Za-z0-9_+]+(?:-[A-Za-z0-9_+]+)*/
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
+%ignore /\/\/[^\n]*/
+%ignore /#[^\n]*/

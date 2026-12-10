@@ -1,0 +1,624 @@
+{
+  "schema": "edl.analysis/0.1",
+  "declared_scope_complete": true,
+  "scope_note": "Results concern only declared model; incomplete scope cannot establish actual isolation or safety.",
+  "mocks": [],
+  "gaps": [],
+  "cases": [
+    {
+      "case": "__all__",
+      "assignments": 4,
+      "unknown_guards": [
+        "KM1.closed",
+        "KM2.closed"
+      ],
+      "conflict_status": "POSSIBLE",
+      "conflicts": [
+        {
+          "code": "SOURCE_DOMAIN_CONFLICT",
+          "endpoints": [
+            "GRID",
+            "UPS"
+          ],
+          "values": [
+            "GRID_L",
+            "UPS_L"
+          ],
+          "status": "POSSIBLE",
+          "assignments": 1,
+          "witness": {
+            "KM1.closed": true,
+            "KM2.closed": true
+          }
+        }
+      ],
+      "expectations": [],
+      "rows": [
+        {
+          "states": {
+            "KM1.closed": false,
+            "KM2.closed": false
+          },
+          "conflicts": [],
+          "expectations": [],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "KM1.2",
+                "KM2.2"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": []
+            },
+            {
+              "members": [
+                "GRID",
+                "KM2.1"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            },
+            {
+              "members": [
+                "KM1.1",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            }
+          ]
+        },
+        {
+          "states": {
+            "KM1.closed": false,
+            "KM2.closed": true
+          },
+          "conflicts": [],
+          "expectations": [],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "GRID",
+                "KM1.2",
+                "KM2.1",
+                "KM2.2"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            },
+            {
+              "members": [
+                "KM1.1",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            }
+          ]
+        },
+        {
+          "states": {
+            "KM1.closed": true,
+            "KM2.closed": false
+          },
+          "conflicts": [],
+          "expectations": [],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "KM1.1",
+                "KM1.2",
+                "KM2.2",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            },
+            {
+              "members": [
+                "GRID",
+                "KM2.1"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            }
+          ]
+        },
+        {
+          "states": {
+            "KM1.closed": true,
+            "KM2.closed": true
+          },
+          "conflicts": [
+            {
+              "code": "SOURCE_DOMAIN_CONFLICT",
+              "endpoints": [
+                "GRID",
+                "UPS"
+              ],
+              "values": [
+                "GRID_L",
+                "UPS_L"
+              ]
+            }
+          ],
+          "expectations": [],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "GRID",
+                "KM1.1",
+                "KM1.2",
+                "KM2.1",
+                "KM2.2",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L",
+                "UPS_L"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "off",
+      "assignments": 1,
+      "unknown_guards": [],
+      "conflict_status": "NONE",
+      "conflicts": [],
+      "expectations": [
+        {
+          "predicate": "disconnected",
+          "endpoints": [
+            "UPS",
+            "BUS"
+          ],
+          "model_result": "PASS",
+          "passing_assignments": 1
+        },
+        {
+          "predicate": "disconnected",
+          "endpoints": [
+            "GRID",
+            "BUS"
+          ],
+          "model_result": "PASS",
+          "passing_assignments": 1
+        }
+      ],
+      "rows": [
+        {
+          "states": {
+            "KM1.closed": false,
+            "KM2.closed": false
+          },
+          "conflicts": [],
+          "expectations": [
+            true,
+            true
+          ],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "KM1.2",
+                "KM2.2"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": []
+            },
+            {
+              "members": [
+                "GRID",
+                "KM2.1"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            },
+            {
+              "members": [
+                "KM1.1",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "ups",
+      "assignments": 1,
+      "unknown_guards": [],
+      "conflict_status": "NONE",
+      "conflicts": [],
+      "expectations": [
+        {
+          "predicate": "connected",
+          "endpoints": [
+            "UPS",
+            "BUS"
+          ],
+          "model_result": "PASS",
+          "passing_assignments": 1
+        },
+        {
+          "predicate": "disconnected",
+          "endpoints": [
+            "GRID",
+            "BUS"
+          ],
+          "model_result": "PASS",
+          "passing_assignments": 1
+        }
+      ],
+      "rows": [
+        {
+          "states": {
+            "KM1.closed": true,
+            "KM2.closed": false
+          },
+          "conflicts": [],
+          "expectations": [
+            true,
+            true
+          ],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "KM1.1",
+                "KM1.2",
+                "KM2.2",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            },
+            {
+              "members": [
+                "GRID",
+                "KM2.1"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "grid",
+      "assignments": 1,
+      "unknown_guards": [],
+      "conflict_status": "NONE",
+      "conflicts": [],
+      "expectations": [
+        {
+          "predicate": "disconnected",
+          "endpoints": [
+            "UPS",
+            "BUS"
+          ],
+          "model_result": "PASS",
+          "passing_assignments": 1
+        },
+        {
+          "predicate": "connected",
+          "endpoints": [
+            "GRID",
+            "BUS"
+          ],
+          "model_result": "PASS",
+          "passing_assignments": 1
+        }
+      ],
+      "rows": [
+        {
+          "states": {
+            "KM1.closed": false,
+            "KM2.closed": true
+          },
+          "conflicts": [],
+          "expectations": [
+            true,
+            true
+          ],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "GRID",
+                "KM1.2",
+                "KM2.1",
+                "KM2.2"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            },
+            {
+              "members": [
+                "KM1.1",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "fault",
+      "assignments": 1,
+      "unknown_guards": [],
+      "conflict_status": "DEFINITE",
+      "conflicts": [
+        {
+          "code": "SOURCE_DOMAIN_CONFLICT",
+          "endpoints": [
+            "GRID",
+            "UPS"
+          ],
+          "values": [
+            "GRID_L",
+            "UPS_L"
+          ],
+          "status": "DEFINITE",
+          "assignments": 1,
+          "witness": {
+            "KM1.closed": true,
+            "KM2.closed": true
+          }
+        }
+      ],
+      "expectations": [
+        {
+          "predicate": "disconnected",
+          "endpoints": [
+            "UPS",
+            "GRID"
+          ],
+          "model_result": "FAIL",
+          "passing_assignments": 0,
+          "counterexample": {
+            "KM1.closed": true,
+            "KM2.closed": true
+          }
+        }
+      ],
+      "rows": [
+        {
+          "states": {
+            "KM1.closed": true,
+            "KM2.closed": true
+          },
+          "conflicts": [
+            {
+              "code": "SOURCE_DOMAIN_CONFLICT",
+              "endpoints": [
+                "GRID",
+                "UPS"
+              ],
+              "values": [
+                "GRID_L",
+                "UPS_L"
+              ]
+            }
+          ],
+          "expectations": [
+            false
+          ],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "GRID",
+                "KM1.1",
+                "KM1.2",
+                "KM2.1",
+                "KM2.2",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L",
+                "UPS_L"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unknown",
+      "assignments": 2,
+      "unknown_guards": [
+        "KM1.closed"
+      ],
+      "conflict_status": "NONE",
+      "conflicts": [],
+      "expectations": [
+        {
+          "predicate": "connected",
+          "endpoints": [
+            "UPS",
+            "BUS"
+          ],
+          "model_result": "UNKNOWN",
+          "passing_assignments": 1,
+          "counterexample": {
+            "KM1.closed": false,
+            "KM2.closed": false
+          }
+        },
+        {
+          "predicate": "disconnected",
+          "endpoints": [
+            "UPS",
+            "GRID"
+          ],
+          "model_result": "PASS",
+          "passing_assignments": 2
+        }
+      ],
+      "rows": [
+        {
+          "states": {
+            "KM1.closed": false,
+            "KM2.closed": false
+          },
+          "conflicts": [],
+          "expectations": [
+            false,
+            true
+          ],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "KM1.2",
+                "KM2.2"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": []
+            },
+            {
+              "members": [
+                "GRID",
+                "KM2.1"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            },
+            {
+              "members": [
+                "KM1.1",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            }
+          ]
+        },
+        {
+          "states": {
+            "KM1.closed": true,
+            "KM2.closed": false
+          },
+          "conflicts": [],
+          "expectations": [
+            true,
+            true
+          ],
+          "components": [
+            {
+              "members": [
+                "BUS",
+                "KM1.1",
+                "KM1.2",
+                "KM2.2",
+                "UPS"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "UPS_L"
+              ]
+            },
+            {
+              "members": [
+                "GRID",
+                "KM2.1"
+              ],
+              "roles": [
+                "L"
+              ],
+              "source_domains": [
+                "GRID_L"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "state_coverage": "all_boolean_completions_of_declared_guards",
+  "model_checks_pass": false,
+  "status": "FAIL_MODEL_CHECKS"
+}

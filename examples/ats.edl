@@ -1,0 +1,37 @@
+edl "0.1";
+// Synthetic ATS verification fixture, not a reconstruction of actual wiring.
+// NO switches: source domain identity is present even when supply is off.
+port UPS : L;
+port GRID : L;
+port BUS : L;
+source UPS as UPS_L;
+source GRID as GRID_L;
+device KM1, KM2 : Switch1P;
+wire 1L3 : UPS -- KM1.1;
+wire 2L5 : GRID -- KM2.1;
+wire W1 : KM1.2 -- BUS { label = "4L1"; }
+wire W2 : KM2.2 -- BUS { label = "4L1"; }
+case off {
+    set KM1.closed=0; set KM2.closed=0;
+    expect disconnected UPS -- BUS;
+    expect disconnected GRID -- BUS;
+}
+case ups {
+    set KM1.closed=1; set KM2.closed=0;
+    expect connected UPS -- BUS;
+    expect disconnected GRID -- BUS;
+}
+case grid {
+    set KM1.closed=0; set KM2.closed=1;
+    expect disconnected UPS -- BUS;
+    expect connected GRID -- BUS;
+}
+case fault {
+    set KM1.closed=1; set KM2.closed=1;
+    expect disconnected UPS -- GRID;
+}
+case unknown {
+    set KM1.closed=?; set KM2.closed=0;
+    expect connected UPS -- BUS;
+    expect disconnected UPS -- GRID;
+}

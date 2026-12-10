@@ -1,0 +1,83 @@
+edl "0.1";
+// Illustrative fragment from sheet 5: labels and 3 inputs from drawing.
+// Terminal-face identifiers and wire paths are abstract, not manufacturing data.
+// Transfer/controller, PE and outgoing circuits are not reconstructed here.
+type XT3 {
+    pin 1a,1b,2a,2b,3a,3b : ANY bridgeable;
+    link 1a -- 1b;
+    link 2a -- 2b;
+    link 3a -- 3b;
+}
+type XT6 {
+    pin 1a,1b,2a,2b,3a,3b,4a,4b,5a,5b,6a,6b : ANY bridgeable;
+    link 1a -- 1b; link 2a -- 2b; link 3a -- 3b;
+    link 4a -- 4b; link 5a -- 5b; link 6a -- 6b;
+}
+type SPD {
+    pin L:L; pin N:N; pin PE:PE;
+    pin 11,12,14:ANY;
+    // Contact state model is deliberately unspecified.
+}
+device IN1,IN2,IN3 : InputAC;
+device XT0 : XT3;
+device XT01 : XT6;
+device QS1,QS2,QS3 : Switch1P { rating="32 A"; }
+device FV1,FV2,FV3 : SPD { article=?; }
+device 0XT1 : Terminal3N;
+port 1L2:L; port 2L2:L; port 3L2:L;
+port N1:N;
+source IN1.L as INPUT1_L;
+source IN2.L as INPUT2_L;
+source IN3.L as INPUT3_L;
+junction J1L:L; junction J2L:L; junction J3L:L;
+junction J1N:N; junction J2N:N; junction J3N:N;
+wire A1 : IN1.L -- XT0.1a;
+wire 1L1 : XT0.1b -- J1L -- QS1.1;
+wire W1 : J1L -- FV1.L {label="1L1";}
+wire A2 : IN1.N -- XT0.2a;
+wire 1N1 : XT0.2b -- J1N -- 0XT1.1a;
+wire W2 : J1N -- FV1.N {label="1N1";}
+wire P1 : IN1.PE -- XT0.3a;
+wire B1 : IN2.L -- XT01.1a;
+wire 2L1 : XT01.1b -- J2L -- QS2.1;
+wire W3 : J2L -- FV2.L {label="2L1";}
+wire B2 : IN2.N -- XT01.2a;
+wire 2N1 : XT01.2b -- J2N -- 0XT1.2a;
+wire W4 : J2N -- FV2.N {label="2N1";}
+wire P2 : IN2.PE -- XT01.3a;
+wire C1 : IN3.L -- XT01.4a;
+wire 3L1 : XT01.4b -- J3L -- QS3.1;
+wire W5 : J3L -- FV3.L {label="3L1";}
+wire C2 : IN3.N -- XT01.5a;
+wire 3N1 : XT01.5b -- J3N -- 0XT1.3a;
+wire W6 : J3N -- FV3.N {label="3N1";}
+wire P3 : IN3.PE -- XT01.6a;
+bridge B_N : 0XT1.1b -- 0XT1.2b -- 0XT1.3b;
+wire WN : 0XT1.1b -- N1 {label="N1";}
+wire W7 : QS1.2 -- 1L2 {label="1L2";}
+wire W8 : QS2.2 -- 2L2 {label="2L2";}
+wire W9 : QS3.2 -- 3L2 {label="3L2";}
+mock PE1 : XT0.3b "Protective-earth topology not verified";
+mock PE2 : XT01.3b "Protective-earth topology not verified";
+mock PE3 : XT01.6b "Protective-earth topology not verified";
+mock FV1_PE : FV1.PE "Not reconstructed";
+mock FV2_PE : FV2.PE "Not reconstructed";
+mock FV3_PE : FV3.PE "Not reconstructed";
+mock A11 : FV1.11 "Signal circuit not reconstructed";
+mock A12 : FV1.12 "Signal circuit not reconstructed";
+mock A14 : FV1.14 "Signal circuit not reconstructed";
+mock B11 : FV2.11 "Signal circuit not reconstructed";
+mock B12 : FV2.12 "Signal circuit not reconstructed";
+mock B14 : FV2.14 "Signal circuit not reconstructed";
+mock C11 : FV3.11 "Signal circuit not reconstructed";
+mock C12 : FV3.12 "Signal circuit not reconstructed";
+mock C14 : FV3.14 "Signal circuit not reconstructed";
+mock REMAINING : "The rest of sheet 5 and cross-sheet wiring are not reconstructed; no 100% coverage claim";
+case all_closed {
+    set QS1.closed=1; set QS2.closed=1; set QS3.closed=1;
+    expect connected IN1.L -- 1L2;
+    expect connected IN2.L -- 2L2;
+    expect connected IN3.L -- 3L2;
+    expect connected IN1.N -- IN3.N;
+    expect disconnected IN1.L -- IN2.L;
+}
